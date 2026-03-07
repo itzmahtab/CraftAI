@@ -22,7 +22,6 @@ import { AnimatedGradientText } from '@/components/ui/animated-gradient-text'
 import { suggestions } from '@/data/constant'
 import { useAuth, useUser } from '@clerk/nextjs'
 import { useRouter } from 'next/navigation'
-import { randomUUID } from 'crypto'
 import axios from 'axios'
 
 
