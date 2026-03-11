@@ -3,6 +3,7 @@ import { Rubik } from "next/font/google";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import Provider from "./provider";
+import { ThemeProvider } from "@/components/theme-provider"
 
 const appFont = Rubik({
   subsets: ["latin"],
@@ -21,14 +22,21 @@ export default function RootLayout({
 }>) {
   return (
     <ClerkProvider>
-    <html lang="en">
+    <html  lang="en" suppressHydrationWarning  className={appFont.variable}>
       <body 
       className={`${appFont.variable} antialiased`}
       >
-        <Provider>
+        <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+          >
+            <Provider>
         {children}
 
         </Provider>
+          </ThemeProvider>
       </body>
     </html>
     </ClerkProvider>
