@@ -54,6 +54,8 @@ import axios from 'axios'
         })
         console.log(result.data)
         setLoading(false)
+        // redirect to project page
+        router.push(`/project/${projectId}`)
     }
 
 
